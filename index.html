@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Quality Assurance Mind Map</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            overflow-x: auto;
+        }
+
+        .mind-map-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 1200px; /* Increased width for better spacing */
+            height: 800px;
+        }
+
+        .center-node {
+            position: absolute;
+            z-index: 10;
+            background-color: #3b82f6; /* Blue */
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 3px solid white;
+        }
+
+        .main-node {
+            position: absolute;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .main-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .main-node-title {
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            color: white;
+            border-radius: 9999px;
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+        
+        .sub-node {
+            font-size: 0.875rem;
+            background-color: #f3f4f6;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            text-align: center;
+            border-left: 3px solid;
+        }
+        
+        /* Specific colors for nodes */
+        .node-input-factors .main-node-title { background-color: #22c55e; } /* Green */
+        .node-input-factors .sub-node { border-color: #22c55e; }
+        
+        .node-processes .main-node-title { background-color: #0ea5e9; } /* Sky Blue */
+        .node-processes .sub-node { border-color: #0ea5e9; }
+        
+        .node-outcomes .main-node-title { background-color: #ef4444; } /* Red */
+        .node-outcomes .sub-node { border-color: #ef4444; }
+
+        .node-internal-qa .main-node-title { background-color: #8b5cf6; } /* Violet */
+        .node-internal-qa .sub-node { border-color: #8b5cf6; }
+
+        .node-external-qa .main-node-title { background-color: #f97316; } /* Orange */
+        .node-external-qa .sub-node { border-color: #f97316; }
+
+        .node-pdca .main-node-title { background-color: #64748b; } /* Slate */
+        .node-pdca .sub-node { border-color: #64748b; }
+
+        /* Positioning - using transform for centering */
+        /* Top Row */
+        .node-input-factors { top: 0; left: 15%; transform: translateX(-50%); }
+        .node-processes { top: 0; left: 50%; transform: translateX(-50%); }
+        .node-outcomes { top: 0; left: 85%; transform: translateX(-50%); }
+
+        /* Bottom Row */
+        .node-internal-qa { bottom: 0; left: 15%; transform: translateX(-50%); }
+        .node-pdca { bottom: 0; left: 50%; transform: translateX(-50%); }
+        .node-external-qa { bottom: 0; left: 85%; transform: translateX(-50%); }
+        
+        /* SVG lines for connections */
+        .connector-line {
+            stroke: #9ca3af;
+            stroke-width: 2;
+            fill: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="mind-map-container">
+        <!-- Center Node -->
+        <div id="center" class="center-node">Educational Quality<br>Assurance</div>
+
+        <!-- Main Nodes -->
+        <div id="input-factors" class="main-node node-input-factors">
+            <div class="main-node-title">Input Factors</div>
+            <div class="sub-node">Students & Staff</div>
+            <div class="sub-node">Curriculum Design</div>
+            <div class="sub-node">Learning Resources</div>
+            <div class="sub-node">Infrastructure</div>
+        </div>
+
+        <div id="processes" class="main-node node-processes">
+            <div class="main-node-title">Processes</div>
+            <div class="sub-node">Teaching & Learning</div>
+            <div class="sub-node">Student Assessment</div>
+            <div class="sub-node">Support Services</div>
+            <div class="sub-node">Research Activities</div>
+        </div>
+        
+        <div id="outcomes" class="main-node node-outcomes">
+            <div class="main-node-title">Outcomes</div>
+            <div class="sub-node">Student Achievement</div>
+            <div class="sub-node">Graduate Employability</div>
+            <div class="sub-node">Stakeholder Satisfaction</div>
+            <div class="sub-node">Societal Impact</div>
+        </div>
+
+        <div id="internal-qa" class="main-node node-internal-qa">
+            <div class="main-node-title">Internal Quality Assurance</div>
+            <div class="sub-node">Self-Assessment Reports</div>
+            <div class="sub-node">Peer Review & Feedback</div>
+            <div class="sub-node">Program Monitoring</div>
+            <div class="sub-node">Student Surveys</div>
+        </div>
+
+        <div id="pdca" class="main-node node-pdca">
+            <div class="main-node-title">PDCA Cycle</div>
+            <div class="sub-node"><b>Plan:</b> Define goals & problems</div>
+            <div class="sub-node"><b>Do:</b> Implement plan & collect data</div>
+            <div class="sub-node"><b>Check:</b> Analyze results vs goals</div>
+            <div class="sub-node"><b>Act:</b> Adjust & standardize</div>
+        </div>
+        
+        <div id="external-qa" class="main-node node-external-qa">
+            <div class="main-node-title">External Quality Assurance</div>
+            <div class="sub-node">Accreditation Bodies</div>
+            <div class="sub-node">External Audits</div>
+            <div class="sub-node">National Standards</div>
+            <div class="sub-node">Public Reporting</div>
+        </div>
+
+        <!-- SVG for connecting lines -->
+        <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;">
+            <!-- This script will dynamically draw the lines -->
+        </svg>
+
+    </div>
+
+    <script>
+        // This script draws lines from the center to each main node
+        document.addEventListener('DOMContentLoaded', function() {
+            const svg = document.querySelector('svg');
+            const container = document.querySelector('.mind-map-container');
+            const centerNode = document.getElementById('center');
+            const mainNodes = document.querySelectorAll('.main-node');
+
+            const containerRect = container.getBoundingClientRect();
+            const centerRect = centerNode.getBoundingClientRect();
+            // Get center coordinates relative to the container
+            const centerX = centerRect.left - containerRect.left + centerRect.width / 2;
+            const centerY = centerRect.top - containerRect.top + centerRect.height / 2;
+
+            mainNodes.forEach(node => {
+                const nodeRect = node.getBoundingClientRect();
+                // Get node coordinates relative to the container
+                const nodeX = nodeRect.left - containerRect.left + nodeRect.width / 2;
+                const nodeY = nodeRect.top - containerRect.top + nodeRect.height / 2;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', centerX);
+                line.setAttribute('y1', centerY);
+                line.setAttribute('x2', nodeX);
+                line.setAttribute('y2', nodeY);
+                line.setAttribute('class', 'connector-line');
+                svg.appendChild(line);
+            });
+        });
+    </script>
+
+</body>
+</html>
